@@ -1,0 +1,110 @@
+{
+  "model": "Simple CNN",
+  "split": "test",
+  "class_names": [
+    "Airplane",
+    "Automobile",
+    "Bird",
+    "Cat",
+    "Deer"
+  ],
+  "accuracy": 0.8,
+  "balanced_accuracy": 0.8,
+  "precision_weighted": 0.8023521976575012,
+  "recall_weighted": 0.8,
+  "f1_weighted": 0.8003526512152196,
+  "precision_macro": 0.8023521976575013,
+  "recall_macro": 0.8,
+  "f1_macro": 0.8003526512152197,
+  "top2_accuracy": 0.9398,
+  "cross_entropy": 0.5305157899856567,
+  "cohen_kappa": 0.75,
+  "matthews_corrcoef": 0.7503997694041421,
+  "per_class": {
+    "Airplane": {
+      "precision": 0.8468468468468469,
+      "recall": 0.846,
+      "f1": 0.8464232116058029,
+      "support": 1000,
+      "accuracy": 0.846,
+      "roc_auc": 0.9754859999999999
+    },
+    "Automobile": {
+      "precision": 0.9500531349628055,
+      "recall": 0.894,
+      "f1": 0.9211746522411128,
+      "support": 1000,
+      "accuracy": 0.894,
+      "roc_auc": 0.99446875
+    },
+    "Bird": {
+      "precision": 0.7311475409836066,
+      "recall": 0.669,
+      "f1": 0.6986945169712794,
+      "support": 1000,
+      "accuracy": 0.669,
+      "roc_auc": 0.921038
+    },
+    "Cat": {
+      "precision": 0.7201112140871178,
+      "recall": 0.777,
+      "f1": 0.7474747474747475,
+      "support": 1000,
+      "accuracy": 0.777,
+      "roc_auc": 0.944073
+    },
+    "Deer": {
+      "precision": 0.7636022514071295,
+      "recall": 0.814,
+      "f1": 0.7879961277831559,
+      "support": 1000,
+      "accuracy": 0.814,
+      "roc_auc": 0.96044525
+    }
+  },
+  "confusion_matrix": [
+    [
+      846,
+      28,
+      68,
+      33,
+      25
+    ],
+    [
+      41,
+      894,
+      13,
+      44,
+      8
+    ],
+    [
+      66,
+      5,
+      669,
+      135,
+      125
+    ],
+    [
+      28,
+      9,
+      92,
+      777,
+      94
+    ],
+    [
+      18,
+      5,
+      73,
+      90,
+      814
+    ]
+  ],
+  "num_samples": 5000,
+  "inference_seconds": 3.662325717508793,
+  "latency_ms_per_image": 0.6519877165555954,
+  "throughput_images_per_second": 1365.2526797646844,
+  "macro_roc_auc": 0.9591021999999999,
+  "micro_roc_auc": 0.96379683,
+  "macro_average_precision": 0.8782365972834647,
+  "report_text": "              precision    recall  f1-score   support\n\n    Airplane     0.8468    0.8460    0.8464      1000\n  Automobile     0.9501    0.8940    0.9212      1000\n        Bird     0.7311    0.6690    0.6987      1000\n         Cat     0.7201    0.7770    0.7475      1000\n        Deer     0.7636    0.8140    0.7880      1000\n\n    accuracy                         0.8000      5000\n   macro avg     0.8024    0.8000    0.8004      5000\nweighted avg     0.8024    0.8000    0.8004      5000\n"
+}

@@ -1,0 +1,75 @@
+seed: 42
+device: auto
+deterministic: true
+models:
+- simple_cnn
+- complex_cnn
+data:
+  dataset: cifar10
+  selected_classes:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  class_names:
+  - Airplane
+  - Automobile
+  - Bird
+  - Cat
+  - Deer
+  image_size: 32
+  val_fraction: 0.1
+  batch_size: 128
+  eval_batch_size: 256
+  num_workers: 2
+  download: true
+  mean:
+  - 0.4914
+  - 0.4822
+  - 0.4465
+  std:
+  - 0.247
+  - 0.2435
+  - 0.2616
+  augment: true
+training:
+  epochs: 25
+  learning_rate: 0.001
+  weight_decay: 0.0
+  optimizer: adam
+  scheduler: reduce_on_plateau
+  scheduler_patience: 5
+  scheduler_factor: 0.5
+  model_selection: val_acc
+  early_stopping_patience: 0
+  grad_clip_norm: 0.0
+explain:
+  methods:
+  - gradcam
+  - gradcam_pp
+  - integrated_gradients
+  - lime
+  - shap
+  - rise
+  lime_num_samples: 1000
+  lime_num_features: 5
+  lime_batch_size: 128
+  rise_num_masks: 2000
+  rise_mask_resolution: 8
+  rise_probability: 0.5
+  rise_batch_size: 128
+  ig_steps: 64
+  shap_background_size: 64
+  shap_num_samples: 64
+  instances_per_class: 1
+  misclassified_instances: 1
+  faithfulness_samples: 50
+  faithfulness_step: 0.05
+activation_max:
+  iterations: 500
+  learning_rate: 0.1
+  l2_decay: 0.01
+  blur_every: 0
+  blur_sigma: 0.5
+  samples_per_class: 2

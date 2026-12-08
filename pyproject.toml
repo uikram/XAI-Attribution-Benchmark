@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xai-imgcls"
+version = "1.0.0"
+description = "Explainable AI for CNN-based image classification on a five-class CIFAR-10 subset"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Project maintainer" }]
+keywords = ["explainable-ai", "xai", "grad-cam", "lime", "shap", "integrated-gradients", "cifar-10"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Intended Audience :: Science/Research",
+]
+
+# Lower bounds are the versions the code is written against; upper bounds keep a
+# future major release from silently changing behaviour in a reproducibility-
+# sensitive project.
+dependencies = [
+  "torch>=2.2,<3.0",
+  "torchvision>=0.17,<1.0",
+  "numpy>=1.26,<3.0",
+  "scipy>=1.11,<2.0",
+  "scikit-learn>=1.4,<2.0",
+  "scikit-image>=0.22,<1.0",
+  "matplotlib>=3.8,<4.0",
+  "pillow>=10.0,<14.0",
+  "pyyaml>=6.0,<7.0",
+  "captum>=0.7,<1.0",
+  "lime>=0.2.0.1,<0.3",
+  "shap>=0.44,<1.0",
+]
+
+[project.optional-dependencies]
+app = ["gradio>=4.0"]
+dev = ["pytest>=8.0", "pytest-cov>=4.1", "ruff>=0.5"]
+
+[project.scripts]
+xai = "xai_imgcls.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/your-account/xai-image-classification"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+xai_imgcls = ["py.typed"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+  "slow: tests that train a model or run a full explanation sweep",
+  "needs_dataset: tests that require the CIFAR-10 cache to be present",
+]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RET", "ARG", "PTH", "D"]
+# D105: trivial dunders (__len__, __getitem__, __post_init__) read better without one.
+ignore = ["D203", "D213", "D105", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "ARG"]

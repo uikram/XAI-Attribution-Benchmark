@@ -1,0 +1,35 @@
+# A deliberately cheap configuration for smoke tests, CI and first-time setup.
+# It trains for a few epochs and reduces every sampling budget, so numbers from
+# this config are NOT comparable with the default configuration's results.
+
+seed: 42
+device: auto
+deterministic: true
+
+models: [simple_cnn, complex_cnn]
+
+data:
+  val_fraction: 0.1
+  batch_size: 256
+  eval_batch_size: 512
+  num_workers: 2
+
+training:
+  epochs: 3
+  learning_rate: 0.001
+  model_selection: val_acc
+
+explain:
+  methods: [gradcam, gradcam_pp, integrated_gradients, lime, shap, rise]
+  lime_num_samples: 200
+  lime_segmentation: slic
+  lime_slic_segments: 24
+  rise_num_masks: 300
+  ig_steps: 32
+  shap_background_size: 32
+  shap_num_samples: 32
+  faithfulness_samples: 8
+  faithfulness_step: 0.1
+
+activation_max:
+  iterations: 120

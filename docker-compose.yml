@@ -1,0 +1,26 @@
+# Convenience wrapper around the Dockerfile.
+#   docker compose run --rm xai prepare-data
+#   docker compose run --rm xai train
+#   docker compose up            # serves the interface on http://localhost:7860
+services:
+  xai:
+    build: .
+    image: xai-imgcls:latest
+    ports:
+      - "7860:7860"
+    volumes:
+      # Host directories, so the dataset, checkpoints and figures persist.
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+      - ./outputs:/app/outputs
+    environment:
+      OMP_NUM_THREADS: "4"
+      MPLBACKEND: Agg
+    # For a GPU host, build the CUDA variant (see the Dockerfile) and uncomment:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]

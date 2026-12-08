@@ -1,0 +1,90 @@
+{
+  "Simple CNN": {
+    "gradcam": {
+      "mean_seconds": 0.004589840769767761,
+      "median_seconds": 0.0038097593933343887,
+      "min_seconds": 0.0035170502960681915,
+      "max_seconds": 0.008367154747247696,
+      "runs": 6
+    },
+    "gradcam_pp": {
+      "mean_seconds": 0.0036949794739484787,
+      "median_seconds": 0.0034092888236045837,
+      "min_seconds": 0.0031337998807430267,
+      "max_seconds": 0.004578467458486557,
+      "runs": 6
+    },
+    "integrated_gradients": {
+      "mean_seconds": 0.029086389889319737,
+      "median_seconds": 0.014936471357941628,
+      "min_seconds": 0.013457313179969788,
+      "max_seconds": 0.09968987479805946,
+      "runs": 6
+    },
+    "lime": {
+      "mean_seconds": 0.11049881391227245,
+      "median_seconds": 0.10589659214019775,
+      "min_seconds": 0.09644654393196106,
+      "max_seconds": 0.1455739550292492,
+      "runs": 6
+    },
+    "shap": {
+      "mean_seconds": 0.1582340970635414,
+      "median_seconds": 0.14798167161643505,
+      "min_seconds": 0.1356499046087265,
+      "max_seconds": 0.20540813356637955,
+      "runs": 6
+    },
+    "rise": {
+      "mean_seconds": 0.039274984349807106,
+      "median_seconds": 0.027489757165312767,
+      "min_seconds": 0.026347432285547256,
+      "max_seconds": 0.08745988085865974,
+      "runs": 6
+    }
+  },
+  "Complex CNN": {
+    "gradcam": {
+      "mean_seconds": 0.0058100031067927676,
+      "median_seconds": 0.005186369642615318,
+      "min_seconds": 0.004446577280759811,
+      "max_seconds": 0.00860319659113884,
+      "runs": 6
+    },
+    "gradcam_pp": {
+      "mean_seconds": 0.005023213103413582,
+      "median_seconds": 0.004597697407007217,
+      "min_seconds": 0.00405941903591156,
+      "max_seconds": 0.006865937262773514,
+      "runs": 6
+    },
+    "integrated_gradients": {
+      "mean_seconds": 0.026825347915291786,
+      "median_seconds": 0.02202405408024788,
+      "min_seconds": 0.018856238573789597,
+      "max_seconds": 0.052594177424907684,
+      "runs": 6
+    },
+    "lime": {
+      "mean_seconds": 0.12674318626523018,
+      "median_seconds": 0.12606006115674973,
+      "min_seconds": 0.111512191593647,
+      "max_seconds": 0.14823900535702705,
+      "runs": 6
+    },
+    "shap": {
+      "mean_seconds": 0.20114445872604847,
+      "median_seconds": 0.194357356056571,
+      "min_seconds": 0.17033687978982925,
+      "max_seconds": 0.2655522786080837,
+      "runs": 6
+    },
+    "rise": {
+      "mean_seconds": 0.07224080587426822,
+      "median_seconds": 0.05781545117497444,
+      "min_seconds": 0.05346008017659187,
+      "max_seconds": 0.11278652399778366,
+      "runs": 6
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Runtime dependencies, as version ranges the code supports. These match the
+# bounds in pyproject.toml, so this file resolves even on an index that does not
+# carry the newest releases.
+#
+#   pip install -r requirements.txt
+#   pip install -e .
+#
+# For a CPU-only install, get PyTorch from its CPU index first:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#
+# For the exact versions this project was verified against, use
+# requirements-lock.txt instead.
+torch>=2.2,<3.0
+torchvision>=0.17,<1.0
+numpy>=1.26,<3.0
+scipy>=1.11,<2.0
+scikit-learn>=1.4,<2.0
+scikit-image>=0.22,<1.0
+matplotlib>=3.8,<4.0
+pillow>=10.0,<14.0
+pyyaml>=6.0,<7.0
+captum>=0.7,<1.0
+lime>=0.2.0.1,<0.3
+shap>=0.44,<1.0

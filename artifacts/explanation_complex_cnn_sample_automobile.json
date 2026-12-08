@@ -1,0 +1,70 @@
+{
+  "image": "/tmp/xaidemo/sample_automobile.png",
+  "model": "complex_cnn",
+  "prediction": {
+    "label": "Automobile",
+    "label_index": 1,
+    "confidence": 1.0,
+    "probabilities": [
+      3.630618916616868e-09,
+      1.0,
+      5.707057276847088e-14,
+      2.789969318940655e-13,
+      1.143359234763153e-18
+    ]
+  },
+  "explained_class": "Automobile",
+  "methods": {
+    "gradcam": {
+      "seconds": 0.28007816499999905,
+      "kind": "heatmap",
+      "extra": {
+        "layer": "Conv2d"
+      }
+    },
+    "gradcam_pp": {
+      "seconds": 0.008177063999994516,
+      "kind": "heatmap",
+      "extra": {
+        "layer": "Conv2d"
+      }
+    },
+    "integrated_gradients": {
+      "seconds": 0.9330431149999967,
+      "kind": "signed",
+      "extra": {
+        "steps": 64,
+        "baseline": "black",
+        "convergence_delta": 0.37932586669921875
+      }
+    },
+    "lime": {
+      "seconds": 1.958995053999999,
+      "kind": "superpixel",
+      "extra": {
+        "num_segments": 20,
+        "num_samples": 1000,
+        "r2_score": 0.6868791341998188
+      }
+    },
+    "shap": {
+      "seconds": 1.778957640999998,
+      "kind": "signed",
+      "extra": {
+        "backend": "shap",
+        "background_size": 64,
+        "num_samples": 64
+      }
+    },
+    "rise": {
+      "seconds": 3.961623029000002,
+      "kind": "heatmap",
+      "extra": {
+        "num_masks": 2000,
+        "mask_resolution": 8,
+        "probability": 0.5,
+        "mean_visible_fraction": 0.4989557456970215
+      }
+    }
+  }
+}

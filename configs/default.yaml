@@ -1,0 +1,83 @@
+# Default configuration.
+#
+# Any value here can be overridden on the command line without editing the
+# file, for example:
+#   xai train --set training.epochs=40 --set data.batch_size=256
+#
+# Copy this file to configs/my-run.yaml and pass --config configs/my-run.yaml
+# to keep a named experiment.
+
+seed: 42
+# auto | cpu | cuda | cuda:0 | mps
+device: auto
+# Deterministic kernels: slower, but repeated runs give identical numbers.
+deterministic: true
+
+models:
+  - simple_cnn
+  - complex_cnn
+
+data:
+  dataset: cifar10
+  # Original CIFAR-10 label indices, in display order.
+  selected_classes: [0, 1, 2, 3, 4]
+  class_names: [Airplane, Automobile, Bird, Cat, Deer]
+  image_size: 32
+  # Carved out of the official TRAINING split, so the official test split stays
+  # held out for final reporting.
+  val_fraction: 0.1
+  batch_size: 128
+  eval_batch_size: 256
+  num_workers: 2
+  download: true
+  mean: [0.4914, 0.4822, 0.4465]
+  std: [0.2470, 0.2435, 0.2616]
+  augment: true
+
+training:
+  epochs: 25
+  learning_rate: 0.001
+  weight_decay: 0.0
+  optimizer: adam
+  scheduler: reduce_on_plateau
+  scheduler_patience: 5
+  scheduler_factor: 0.5
+  # Checkpoint kept is the best epoch by this validation metric.
+  model_selection: val_acc
+  early_stopping_patience: 0
+  grad_clip_norm: 0.0
+
+explain:
+  methods:
+    - gradcam
+    - gradcam_pp
+    - integrated_gradients
+    - lime
+    - shap
+    - rise
+  lime_num_samples: 1000
+  lime_num_features: 5
+  # LIME's own quickshift default yields 1-3 superpixels at 32x32, which carries
+  # almost no spatial information; SLIC with a target count is used instead.
+  lime_segmentation: slic
+  lime_slic_segments: 24
+  lime_batch_size: 128
+  rise_num_masks: 2000
+  rise_mask_resolution: 8
+  rise_probability: 0.5
+  rise_batch_size: 128
+  ig_steps: 64
+  shap_background_size: 64
+  shap_num_samples: 64
+  instances_per_class: 1
+  misclassified_instances: 1
+  faithfulness_samples: 50
+  faithfulness_step: 0.05
+
+activation_max:
+  iterations: 500
+  learning_rate: 0.1
+  l2_decay: 0.01
+  blur_every: 0
+  blur_sigma: 0.5
+  samples_per_class: 2

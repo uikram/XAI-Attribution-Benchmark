@@ -1,0 +1,6 @@
+# Development and demo extras, on top of requirements.txt.
+-r requirements.txt
+gradio>=4.0
+pytest>=8.0
+pytest-cov>=4.1
+ruff>=0.5

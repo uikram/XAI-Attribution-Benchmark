@@ -1,0 +1,15 @@
+{
+  "classes": [
+    "Airplane",
+    "Automobile",
+    "Bird",
+    "Cat",
+    "Deer"
+  ],
+  "sizes": {
+    "train": 22500,
+    "val": 2500,
+    "test": 5000
+  },
+  "root": "/home/claude/build/xai-image-classification/data"
+}
